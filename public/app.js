@@ -1,7 +1,7 @@
 import { FilesetResolver, HandLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
 
 const $ = id => document.getElementById(id);
-const socket = io({ transports: ["websocket", "polling"] });
+const socket = io();
 const rtcConfig = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }, { urls: "stun:stun1.l.google.com:19302" }] };
 const CHUNK = 48 * 1024;
 let room = null, peers = new Map(), files = [], selectedIndex = -1;
