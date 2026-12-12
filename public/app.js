@@ -264,7 +264,9 @@ async function startCamera() {
     $("gestureStatus").textContent="Camera ready. Enable gestures when your hand is visible.";
     setInterval(detectGesture,100);
   } catch(e) {
-    console.error(e); $("gestureStatus").textContent="Camera or hand-tracking could not start. Check camera permission and reload.";
+    console.error(e);
+$("gestureStatus").textContent="Camera error: " + e.name + " - " + e.message;
+alert("Camera error: " + e.name + " - " + e.message);
     alert("Could not start the camera. Please allow camera access and try again.");
   }
 }
