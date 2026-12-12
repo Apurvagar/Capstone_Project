@@ -253,7 +253,12 @@ function classifyGesture(lm) {
 async function startCamera() {
   try {
     cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:640},height:{ideal:480}},audio:false});
-    $("camera").srcObject=cameraStream; $("cameraPlaceholder").hidden=true;
+    $("camera").srcObject = cameraStream;
+$("cameraPlaceholder").hidden = true;
+$("camera").muted = true;
+await $("camera").play();
+console.log("Camera stream attached:", $("camera").srcObject);
+console.log("Video dimensions:", $("camera").videoWidth, $("camera").videoHeight);
     await $("camera").play();
     const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
     landmarker=await HandLandmarker.createFromOptions(vision,{
