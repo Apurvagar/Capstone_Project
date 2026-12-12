@@ -246,7 +246,7 @@ function classifyGesture(lm) {
   if(count===4 && thumb) return "open";
   if(count===1 && up[0]) return "point";
   if(count===0 && thumb) return "thumbs";
-  if(count===0 && !thumb) return "fist";
+  if(count===0) return "fist";
   if(count===2 && up[0] && up[1]) return "victory";
   return "none";
 }
